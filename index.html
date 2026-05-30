@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BB IncidentCommand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="side-panel">
+      <div class="brand">
+        <span class="brand-mark">IC</span>
+        <div>
+          <strong>IncidentCommand</strong>
+          <span>Response Workspace</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Incident response sections">
+        <button class="nav-item active" type="button" data-scroll-target="command">Command</button>
+        <button class="nav-item" type="button" data-scroll-target="timeline">Timeline</button>
+        <button class="nav-item" type="button" data-scroll-target="actions">Actions</button>
+        <button class="nav-item" type="button" data-scroll-target="briefing">Briefing</button>
+      </nav>
+
+      <div class="watch-card">
+        <span>Active Scenario</span>
+        <strong id="scenarioName">Ransomware Containment</strong>
+        <p>Mock response exercise for triage, containment, communication, recovery, and after-action reporting.</p>
+      </div>
+
+      <button class="reset-button" type="button" id="resetDemo">Reset Demo</button>
+    </aside>
+
+    <main class="workspace">
+      <section class="command-header" id="command">
+        <div>
+          <p class="eyebrow">Incident Response Command Center</p>
+          <h1>Coordinate containment, recovery, and communications in one place.</h1>
+          <p class="header-copy">A portfolio incident response simulator for managing phases, affected systems, evidence, response actions, stakeholder updates, and a final incident brief.</p>
+        </div>
+        <aside class="incident-status" aria-live="polite">
+          <span>Current Phase</span>
+          <strong id="currentPhase">Identification</strong>
+          <p id="phaseSummary">0 open response actions.</p>
+        </aside>
+      </section>
+
+      <section class="metrics" aria-label="Incident response metrics">
+        <article>
+          <span>Severity</span>
+          <strong id="severityMetric">--</strong>
+        </article>
+        <article>
+          <span>Systems Affected</span>
+          <strong id="systemsMetric">0</strong>
+        </article>
+        <article>
+          <span>Open Actions</span>
+          <strong id="actionsMetric">0</strong>
+        </article>
+        <article>
+          <span>Evidence Items</span>
+          <strong id="evidenceMetric">0</strong>
+        </article>
+      </section>
+
+      <section class="phase-track" aria-label="Incident response phases">
+        <button type="button" data-phase="Identification">Identification</button>
+        <button type="button" data-phase="Containment">Containment</button>
+        <button type="button" data-phase="Eradication">Eradication</button>
+        <button type="button" data-phase="Recovery">Recovery</button>
+        <button type="button" data-phase="Lessons Learned">Lessons Learned</button>
+      </section>
+
+      <section class="main-grid">
+        <div class="panel timeline-panel" id="timeline">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Event History</p>
+              <h2>Incident Timeline</h2>
+            </div>
+            <span id="timelineCount">0 events</span>
+          </div>
+          <div id="timelineList" class="timeline-list"></div>
+        </div>
+
+        <aside class="panel impact-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Impact</p>
+              <h2>Affected Assets</h2>
+            </div>
+          </div>
+          <div id="assetList" class="asset-list"></div>
+        </aside>
+      </section>
+
+      <section class="panel action-panel" id="actions">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Response Work</p>
+            <h2>Containment and Recovery Actions</h2>
+          </div>
+          <button class="secondary-button" type="button" id="completeNext">Complete Next Action</button>
+        </div>
+        <div id="actionList" class="action-list"></div>
+      </section>
+
+      <section class="brief-grid" id="briefing">
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Evidence</p>
+              <h2>Evidence Log</h2>
+            </div>
+          </div>
+          <div id="evidenceList" class="evidence-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Communications</p>
+              <h2>Stakeholder Updates</h2>
+            </div>
+          </div>
+          <div id="commsList" class="comms-list"></div>
+        </div>
+      </section>
+
+      <section class="panel report-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">After Action</p>
+            <h2>Incident Brief</h2>
+          </div>
+        </div>
+        <div id="reportSummary" class="report-summary"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/incidentService.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

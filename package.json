@@ -1,0 +1,17 @@
+{
+  "name": "bb-incident-command",
+  "version": "1.0.0",
+  "description": "A mock incident response command center for cyber incident workflows.",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node tests/incidentService.test.js"
+  },
+  "keywords": [
+    "cybersecurity",
+    "incident-response",
+    "portfolio",
+    "javascript"
+  ],
+  "author": "Brianna Brockington",
+  "license": "MIT"
+}
